@@ -2282,12 +2282,12 @@ If you can't change your in-game timezone for some reasons and have to hit a gui
     // =========================================================================
     // 3. ADMIN ACCESS CONFIGURATION
     // =========================================================================
-    const ADMIN_SECRET_KEY = "GUILDMASTER2026";
+    const ADMIN_KEY = "GUILDMASTER2026";
     let isAdmin = false;
 
     function checkAdminAccess() {
         const params = new URLSearchParams(window.location.search);
-        if (params.get("admin") === ADMIN_SECRET_KEY) {
+        if (params.get("admin") === ADMIN_KEY) {
             isAdmin = true;
             sessionStorage.setItem("arena_admin_unlocked", "1");
             const cleanUrl = window.location.pathname + window.location.hash;
@@ -2569,7 +2569,7 @@ If you can't change your in-game timezone for some reasons and have to hit a gui
         chevron.style.transform = isHidden ? "rotate(180deg)" : "rotate(0deg)";
     });
 
-    // Secret Footer Trigger for Admin Passcode Modal
+    // Footer Trigger for Admin Passcode Modal
     const pinModal = document.getElementById("pin-modal");
     document.getElementById("admin-trigger").addEventListener("click", () => {
         if (isAdmin) {
@@ -2590,7 +2590,7 @@ If you can't change your in-game timezone for some reasons and have to hit a gui
     document.getElementById("pin-form").addEventListener("submit", (e) => {
         e.preventDefault();
         const entered = document.getElementById("pin-input").value.trim();
-        if (entered === ADMIN_SECRET_KEY) {
+        if (entered === ADMIN_KEY) {
             isAdmin = true;
             sessionStorage.setItem("arena_admin_unlocked", "1");
             pinModal.classList.add("hidden");
