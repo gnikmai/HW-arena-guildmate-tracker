@@ -1478,8 +1478,8 @@ If you can't change your in-game timezone for some reasons and have to hit a gui
 
 <!-- Subtle Footer with Stealth Single-Dot Admin Trigger -->
 <footer class="max-w-5xl w-full mx-auto px-4 pb-5 pt-2 flex items-center justify-between text-[11px] text-slate-600">
-    <span>Guild Arena Payout Helper</span>
-    <button id="secret-admin-trigger" type="button" aria-label="." class="w-4 h-4 flex items-center justify-center text-[#0b1120] select-none focus:outline-none">
+    
+    <button id="admin-trigger" type="button" aria-label="." class="w-4 h-4 flex items-center justify-center text-[#0b1120] select-none focus:outline-none">
         .
     </button>
 </footer>
@@ -2571,7 +2571,7 @@ If you can't change your in-game timezone for some reasons and have to hit a gui
 
     // Secret Footer Trigger for Admin Passcode Modal
     const pinModal = document.getElementById("pin-modal");
-    document.getElementById("secret-admin-trigger").addEventListener("click", () => {
+    document.getElementById("admin-trigger").addEventListener("click", () => {
         if (isAdmin) {
             showToast("Admin Mode is already unlocked!");
             return;
